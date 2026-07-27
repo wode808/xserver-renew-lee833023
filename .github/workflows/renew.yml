@@ -86,6 +86,7 @@ jobs:
                   print(f"❌ TG 推送失败：{e}")
           EOF
           gh run cancel ${{ github.run_id }} --repo ${{ github.repository }}
+          sleep 30
 
       - name: 🛠️ 安装系统依赖
         run: |
