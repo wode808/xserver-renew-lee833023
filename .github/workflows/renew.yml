@@ -28,29 +28,11 @@ jobs:
       - name: 🛡️ 启动 GOST 代理转发
         id: gost
         continue-on-error: true
+        if: ${{ env.GOST_PROXY != '' }}
         env:
           GOST_PROXY: ${{ secrets.GOST_PROXY }}
-          TG_BOT: ${{ secrets.TG_BOT }}
         run: |
-          if [ -z "$GOST_PROXY" ]; then
-            echo "⚠️ GOST_PROXY 未配置"
-            exit 1
-          fi
-
-          # 下载gost
-          # 启动gost
-          # curl测试
-
-          if curl -fsS \
-              --max-time 15 \
-              -x http://127.0.0.1:8080 \
-              https://api.ipify.org
-          then
-              echo "✅ GOST成功"
-          else
-              echo "❌ GOST失败"
-              exit 1
-          fi
+          exit 1
 
       - name: ⚠️ GOST 失败写回 Cron 5分钟后重试
         if: ${{ steps.gost.outcome == 'failure' }}
@@ -104,7 +86,6 @@ jobs:
                   print(f"❌ TG 推送失败：{e}")
           EOF
           gh run cancel ${{ github.run_id }} --repo ${{ github.repository }}
-          sleep 30
 
       - name: 🛠️ 安装系统依赖
         run: |
