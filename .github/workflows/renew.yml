@@ -30,17 +30,27 @@ jobs:
         continue-on-error: true
         env:
           GOST_PROXY: ${{ secrets.GOST_PROXY }}
+          TG_BOT: ${{ secrets.TG_BOT }}
         run: |
           if [ -z "$GOST_PROXY" ]; then
             echo "⚠️ GOST_PROXY 未配置"
             exit 1
           fi
 
-          echo "测试 GOST..."
-          
-          # 这里替换你的真实 GOST 启动代码
-          
-          exit 0
+          # 下载gost
+          # 启动gost
+          # curl测试
+
+          if curl -fsS \
+              --max-time 15 \
+              -x http://127.0.0.1:8080 \
+              https://api.ipify.org
+          then
+              echo "✅ GOST成功"
+          else
+              echo "❌ GOST失败"
+              exit 1
+          fi
 
       - name: ⚠️ GOST 失败写回 Cron 5分钟后重试
         if: ${{ steps.gost.outcome == 'failure' }}
