@@ -28,11 +28,19 @@ jobs:
       - name: 🛡️ 启动 GOST 代理转发
         id: gost
         continue-on-error: true
-        if: ${{ env.GOST_PROXY != '' }}
         env:
           GOST_PROXY: ${{ secrets.GOST_PROXY }}
         run: |
-          exit 1
+          if [ -z "$GOST_PROXY" ]; then
+            echo "⚠️ GOST_PROXY 未配置"
+            exit 1
+          fi
+
+          echo "测试 GOST..."
+          
+          # 这里替换你的真实 GOST 启动代码
+          
+          exit 0
 
       - name: ⚠️ GOST 失败写回 Cron 5分钟后重试
         if: ${{ steps.gost.outcome == 'failure' }}
